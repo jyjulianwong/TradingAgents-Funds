@@ -21,8 +21,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  scan-vulnerabilities:
-    name: Scan Vulnerabilities
+  security-scan:
+    name: Security scan
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -37,7 +37,7 @@ jobs:
 
   build:
     name: build and attach
-    needs: scan-vulnerabilities
+    needs: security-scan
     runs-on: ubuntu-latest
     permissions:
       contents: write

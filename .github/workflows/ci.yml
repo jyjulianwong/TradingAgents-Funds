@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  scan-vulnerabilities:
-    name: Scan Vulnerabilities
+  security-scan:
+    name: Security scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -24,7 +24,7 @@ jobs:
 
   test:
     name: tests (py${{ matrix.python-version }}${{ matrix.tz && format(', {0}', matrix.tz) || '' }})
-    needs: scan-vulnerabilities
+    needs: security-scan
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -50,7 +50,7 @@ jobs:
 
   smoke-install:
     name: clean-install smoke
-    needs: scan-vulnerabilities
+    needs: security-scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -67,7 +67,7 @@ jobs:
 
   lint:
     name: ruff (strict, full repo)
-    needs: scan-vulnerabilities
+    needs: security-scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
